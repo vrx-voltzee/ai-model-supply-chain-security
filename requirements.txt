@@ -1,0 +1,7 @@
+# AI Model Supply Chain Security Tool Dependencies
+# Built for DSCE AIML Department Micro Project - Vishunu Rajagopal AN (1DS23AI063)
+
+# Core Python Dependencies (Standard Library compatible fallback included)
+typing-extensions>=4.5.0
+spdx-tools>=0.7.0
+cyclonedx-python-lib>=3.1.0

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Supply Chain Security | 1DS23AI063</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Animated Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="brand">
+            <div class="brand-icon">🛡️</div>
+            <div class="brand-text">
+                <h1>AI Model Supply Chain Security</h1>
+                <p>Provenance Verification &bull; Pickle Exploit Auditor &bull; SPDX 2.3 / CycloneDX 1.4 SBOM Engine</p>
+            </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <div class="server-status" id="serverStatus">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusLabel">Connecting…</span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">VR</div>
+                <div class="user-details">
+                    <div class="name">VISHUNU RAJAGOPAL AN</div>
+                    <div class="usn">1DS23AI063 &bull; VII Sem AIML &bull; DSP (22AI73)</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== SCANNER INPUT ===== -->
+    <div class="glass-card scanner-section">
+        <div class="scanner-label">
+            <span class="pulse-dot"></span>
+            <span>Real-Time Model Supply Chain Analyzer</span>
+            <span class="badge badge-api">HuggingFace Live API</span>
+        </div>
+        <div class="scanner-bar">
+            <div class="input-wrapper">
+                <span class="input-icon">🔎</span>
+                <input type="text" id="modelInput"
+                    class="scanner-input"
+                    value=""
+                    placeholder="Enter HuggingFace model ID  e.g.  mistralai/Mistral-7B-v0.1"
+                    onkeydown="if(event.key==='Enter') triggerScan()">
+                <span class="input-hint" id="inputHint">Press ↵ or click Scan</span>
+            </div>
+            <button class="btn-scan" id="scanBtn" onclick="triggerScan()">
+                <span id="scanBtnIcon">⚡</span>
+                <span id="scanBtnText">Scan Model</span>
+            </button>
+        </div>
+
+        <!-- Preset chips -->
+        <div class="presets-row">
+            <span class="presets-label">Quick Load:</span>
+            <span class="preset-chip chip-green" onclick="loadPreset('deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B')">🟢 DeepSeek-R1-1.5B</span>
+            <span class="preset-chip chip-green" onclick="loadPreset('google/gemma-2-2b-it')">🟢 Gemma-2-2B</span>
+            <span class="preset-chip chip-yellow" onclick="loadPreset('mistralai/Mistral-7B-v0.1')">🟡 Mistral-7B</span>
+            <span class="preset-chip chip-yellow" onclick="loadPreset('tiiuae/falcon-7b-instruct')">🟡 Falcon-7B</span>
+            <span class="preset-chip chip-red" onclick="loadPreset('untrusted-user/malicious-pickle-model')">🔴 Malicious Pickle</span>
+            <span class="preset-chip chip-red" onclick="loadPreset('unknown-publisher/unsafe-legacy-bert')">🔴 Unsafe Legacy</span>
+        </div>
+
+        <!-- Scan progress bar -->
+        <div class="scan-progress-wrapper" id="scanProgressWrapper">
+            <div class="scan-progress-bar" id="scanProgressBar"></div>
+            <div class="scan-steps" id="scanSteps">
+                <span class="step" id="step1">📡 Querying HuggingFace API</span>
+                <span class="step" id="step2">🔍 Auditing Weight Formats</span>
+                <span class="step" id="step3">🛡️ Running CVE Analysis</span>
+                <span class="step" id="step4">📋 Generating SBOM</span>
+                <span class="step" id="step5">📊 Computing Risk Score</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== NAVIGATION TABS ===== -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('dashboard',this)">📊 Security Dashboard</button>
+        <button class="tab-btn" onclick="switchTab('weights',this)">📦 Weight Serialization</button>
+        <button class="tab-btn" onclick="switchTab('dependencies',this)">🔗 CVE &amp; Typosquatting</button>
+        <button class="tab-btn" onclick="switchTab('sbom',this)">📋 SBOM Explorer</button>
+        <button class="tab-btn" onclick="switchTab('history',this)">🕓 Scan History <span class="history-count" id="historyCount">0</span></button>
+    </div>
+
+    <!-- ===== TAB 1: SECURITY DASHBOARD ===== -->
+    <div id="tab-dashboard" class="tab-panel active">
+
+        <!-- Top stat summary row -->
+        <div class="stats-row" id="statsRow">
+            <div class="stat-card" id="statPublisher">
+                <div class="stat-icon">🏢</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="statPublisherVal">—</div>
+                    <div class="stat-label">Publisher</div>
+                </div>
+            </div>
+            <div class="stat-card" id="statLicense">
+                <div class="stat-icon">⚖️</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="statLicenseVal">—</div>
+                    <div class="stat-label">License</div>
+                </div>
+            </div>
+            <div class="stat-card" id="statFiles">
+                <div class="stat-icon">📁</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="statFilesVal">—</div>
+                    <div class="stat-label">Weight Files</div>
+                </div>
+            </div>
+            <div class="stat-card" id="statCves">
+                <div class="stat-icon">🔴</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="statCvesVal">—</div>
+                    <div class="stat-label">High CVEs</div>
+                </div>
+            </div>
+            <div class="stat-card" id="statScanTime">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="statScanTimeVal">—</div>
+                    <div class="stat-label">Scan Time</div>
+                </div>
+            </div>
+            <div class="stat-card" id="statDataSrc">
+                <div class="stat-icon">📡</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="statDataSrcVal">—</div>
+                    <div class="stat-label">Data Source</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-main">
+            <!-- LEFT COLUMN -->
+            <div class="col-left">
+
+                <!-- Supply Chain Lineage Flow -->
+                <div class="glass-card">
+                    <div class="card-title">🌐 Model Supply Chain Lineage Graph</div>
+                    <div class="lineage-flow">
+                        <div class="lineage-node" id="lgPublisher">
+                            <div class="lg-icon">🏢</div>
+                            <div class="lg-name" id="lgPubName">—</div>
+                            <div class="lg-sub">Publisher Org</div>
+                            <div class="lg-badge" id="lgPubBadge">—</div>
+                        </div>
+                        <div class="lineage-arrow">
+                            <div class="arrow-line"></div>
+                            <div class="arrow-head">▶</div>
+                        </div>
+                        <div class="lineage-node" id="lgRepo">
+                            <div class="lg-icon">📦</div>
+                            <div class="lg-name" id="lgRepoName">—</div>
+                            <div class="lg-sub">HF Hub Repo</div>
+                            <div class="lg-badge" id="lgRepoBadge">—</div>
+                        </div>
+                        <div class="lineage-arrow">
+                            <div class="arrow-line"></div>
+                            <div class="arrow-head">▶</div>
+                        </div>
+                        <div class="lineage-node" id="lgWeights">
+                            <div class="lg-icon">⚖️</div>
+                            <div class="lg-name" id="lgWeightsName">—</div>
+                            <div class="lg-sub">Weight Format</div>
+                            <div class="lg-badge" id="lgWeightsBadge">—</div>
+                        </div>
+                        <div class="lineage-arrow">
+                            <div class="arrow-line"></div>
+                            <div class="arrow-head">▶</div>
+                        </div>
+                        <div class="lineage-node" id="lgRuntime">
+                            <div class="lg-icon">💻</div>
+                            <div class="lg-name">PyTorch / Transformers</div>
+                            <div class="lg-sub">Runtime Pipeline</div>
+                            <div class="lg-badge" id="lgRuntimeBadge">—</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Findings -->
+                <div class="glass-card">
+                    <div class="card-title">⚠️ Security Findings &amp; Audit Report</div>
+                    <div id="findingsContainer">
+                        <div class="findings-placeholder">
+                            <div style="font-size:2rem;margin-bottom:0.5rem;">🛡️</div>
+                            <div>Scan a model to view security findings</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mathematical Risk Formula Breakdown -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        🧮 Risk Formula Breakdown
+                        <span style="font-size:0.75rem;color:var(--text-muted);font-weight:400">S = w₁R₁ + w₂R₂ + w₃R₃ + w₄R₄</span>
+                    </div>
+                    <div id="formulaBreakdown" class="formula-box">
+                        <div class="formula-placeholder">Composite risk formula populates after scan</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Risk Scorecard -->
+            <div class="col-right">
+                <div class="glass-card risk-card">
+                    <div class="card-title">
+                        📊 Composite Risk Score
+                        <span style="font-size:0.72rem;color:var(--text-muted);font-weight:400">Multi-Attribute Weighted</span>
+                    </div>
+
+                    <!-- Gauge Circle -->
+                    <div class="gauge-wrapper">
+                        <svg class="gauge-svg" viewBox="0 0 200 200" id="gaugeSvg">
+                            <circle class="gauge-track" cx="100" cy="100" r="80" />
+                            <circle class="gauge-fill" id="gaugeFill" cx="100" cy="100" r="80"
+                                stroke-dasharray="502.65" stroke-dashoffset="502.65" />
+                        </svg>
+                        <div class="gauge-center">
+                            <div class="gauge-pct" id="gaugePercent">—</div>
+                            <div class="gauge-label">Risk Index</div>
+                        </div>
+                    </div>
+
+                    <div class="risk-badge-wrapper">
+                        <div class="risk-badge" id="riskBadge">Awaiting Scan</div>
+                    </div>
+                    <div id="deploymentRecommendation" class="info-box" style="margin:0.75rem 0;text-align:center;display:none"></div>
+
+                    <!-- Sub-Score Bars -->
+                    <div class="metric-bar-group">
+                        <div class="metric-row">
+                            <div class="metric-header">
+                                <span>Provenance Risk <span class="weight-tag">w₁=0.25</span></span>
+                                <span id="provScore" class="metric-val">—</span>
+                            </div>
+                            <div class="bar-bg"><div class="bar-fill bar-prov" id="provBar" style="width:0%"></div></div>
+                        </div>
+                        <div class="metric-row">
+                            <div class="metric-header">
+                                <span>Weight Format Hazard <span class="weight-tag">w₂=0.35</span></span>
+                                <span id="fmtScore" class="metric-val">—</span>
+                            </div>
+                            <div class="bar-bg"><div class="bar-fill bar-fmt" id="fmtBar" style="width:0%"></div></div>
+                        </div>
+                        <div class="metric-row">
+                            <div class="metric-header">
+                                <span>CVE / Vuln Risk <span class="weight-tag">w₃=0.25</span></span>
+                                <span id="vulnScore" class="metric-val">—</span>
+                            </div>
+                            <div class="bar-bg"><div class="bar-fill bar-vuln" id="vulnBar" style="width:0%"></div></div>
+                        </div>
+                        <div class="metric-row">
+                            <div class="metric-header">
+                                <span>License Compliance <span class="weight-tag">w₄=0.15</span></span>
+                                <span id="licScore" class="metric-val">—</span>
+                            </div>
+                            <div class="bar-bg"><div class="bar-fill bar-lic" id="licBar" style="width:0%"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Composite Score Display -->
+                    <div class="composite-formula" id="compositeFormula" style="display:none">
+                        <div class="cf-title">Composite Score Calculation</div>
+                        <div id="cfText" class="cf-text">—</div>
+                        <div id="cfResult" class="cf-result">—</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TAB 2: WEIGHT SERIALIZATION ===== -->
+    <div id="tab-weights" class="tab-panel">
+        <div class="glass-card">
+            <div class="card-title">
+                📦 Model Weight Files &amp; Serialization Hazard Audit
+                <span style="font-size:0.78rem;font-weight:400;color:var(--text-muted)">PyTorch Pickle Exploit &amp; SafeTensors Enforcement</span>
+            </div>
+            <div class="info-box" style="margin-bottom:1.25rem">
+                🔬 <strong>Why it matters:</strong> PyTorch <code>.bin</code> / <code>.pkl</code> files use Python's pickle protocol which executes arbitrary code during deserialization. A malicious model weight file can achieve <strong>full Remote Code Execution (RCE)</strong> simply by being loaded with <code>torch.load()</code>. SafeTensors eliminates this attack surface entirely.
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Filename</th>
+                            <th>Format Type</th>
+                            <th>Safety Status</th>
+                            <th>SHA-256 / Size</th>
+                            <th>Hazard Level</th>
+                            <th>Security Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="weightTableBody">
+                        <tr><td colspan="6" class="table-placeholder">Scan a model to view weight file audit results</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TAB 3: CVE & TYPOSQUATTING ===== -->
+    <div id="tab-dependencies" class="tab-panel">
+        <div class="glass-card">
+            <div class="card-title">
+                🔗 Transitive Dependency CVE &amp; Typosquatting Audit
+            </div>
+            <div class="info-box" style="margin-bottom:1.25rem">
+                🎯 <strong>Typosquatting Attack:</strong> Attackers publish packages with names nearly identical to popular libraries (e.g. <code>pytorch-fast</code> vs <code>torch</code>) to intercept <code>pip install</code> commands and inject malicious code into the ML supply chain.
+            </div>
+            <div class="dep-summary" id="depSummary" style="display:none">
+                <div class="dep-stat"><span id="depTotal">0</span><div>Total Deps</div></div>
+                <div class="dep-stat dep-danger"><span id="depHighCve">0</span><div>High/Critical CVEs</div></div>
+                <div class="dep-stat dep-warn"><span id="depTypo">0</span><div>Typosquat Risks</div></div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Package Name</th>
+                            <th>Version</th>
+                            <th>License</th>
+                            <th>CVE Status</th>
+                            <th>Severity</th>
+                            <th>Provenance Trust</th>
+                        </tr>
+                    </thead>
+                    <tbody id="depTableBody">
+                        <tr><td colspan="6" class="table-placeholder">Scan a model to view dependency CVE audit</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TAB 4: SBOM EXPLORER ===== -->
+    <div id="tab-sbom" class="tab-panel">
+        <div class="glass-card">
+            <div class="card-title">
+                📋 Software Bill of Materials (SBOM) — SPDX 2.3 &amp; CycloneDX 1.4
+                <div style="display:flex;gap:0.5rem;">
+                    <button class="btn-dl" onclick="downloadReport()">⬇️ Full Risk Report</button>
+                    <button class="btn-dl" onclick="downloadSBOM('spdx')">💾 SPDX 2.3 JSON</button>
+                    <button class="btn-dl" onclick="downloadSBOM('cyclonedx')">💾 CycloneDX 1.4 JSON</button>
+                </div>
+            </div>
+            <div class="sbom-tabs">
+                <button class="sbom-tab active" id="spdxTabBtn" onclick="switchSbomTab('spdx')">SPDX 2.3</button>
+                <button class="sbom-tab" id="cdxTabBtn" onclick="switchSbomTab('cyclonedx')">CycloneDX 1.4</button>
+            </div>
+            <pre id="spdxJson" class="sbom-pre">Scan a model to generate SBOM</pre>
+        </div>
+    </div>
+
+    <!-- ===== TAB 5: HISTORY ===== -->
+    <div id="tab-history" class="tab-panel">
+        <div class="glass-card">
+            <div class="card-title">
+                🕓 Scan History
+                <button class="btn-dl" onclick="clearHistory()">🗑️ Clear History</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Model ID</th>
+                            <th>Risk Score</th>
+                            <th>Category</th>
+                            <th>Data Source</th>
+                            <th>Scanned At</th>
+                            <th>Re-Scan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr><td colspan="7" class="table-placeholder">No scans yet in this session</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        AI Model Supply Chain Security Tool &bull; VISHUNU RAJAGOPAL AN (1DS23AI063) &bull; DSP (22AI73) &bull; VII Sem AIML &bull; DSCE Bengaluru &bull; 2026
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

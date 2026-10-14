@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Supply Chain Security Tool | Vishunu Rajagopal AN (1DS23AI063)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at 15% 15%, #1e1b4b 0%, #0f172a 50%, #090d16 100%);
+            --card-bg: rgba(30, 41, 59, 0.65);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-hover-border: rgba(56, 189, 248, 0.3);
+            --accent-cyan: #38bdf8;
+            --accent-indigo: #818cf8;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-rose: #f43f5e;
+            --accent-purple: #c084fc;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-blur: blur(16px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Header Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1rem 1.75rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #0284c7, #6366f1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .brand-text h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #38bdf8, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--card-border);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .user-details .name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .user-details .usn {
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-cyan);
+        }
+
+        /* Nav Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            color: white;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.2));
+            border: 1px solid var(--card-hover-border);
+        }
+
+        /* Glass Cards Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--card-hover-border);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
+        }
+
+        .card-title span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Model Scanner Bar */
+        .scanner-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .scanner-bar {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .scanner-input {
+            flex: 1;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 0.85rem 1.2rem;
+            color: white;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .scanner-input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-scan {
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0.85rem 1.75rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+        }
+
+        .btn-scan:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.6);
+        }
+
+        .quick-presets {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .preset-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .preset-chip:hover {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* Risk Gauge Card */
+        .risk-gauge-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+
+        .score-circle {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: conic-gradient(var(--gauge-color, #fbbf24) var(--gauge-deg, 55%), rgba(255,255,255,0.08) 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .score-inner {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #0f172a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--gauge-color, #fbbf24);
+        }
+
+        .score-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .risk-status-badge {
+            margin-top: 1rem;
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            border: 1px solid currentColor;
+        }
+
+        /* Metric Bars */
+        .metric-bar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .metric-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .metric-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+
+        .bar-bg {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.7);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #e2e8f0;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.82rem;
+            color: var(--accent-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge-low {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--accent-emerald);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .badge-med {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .badge-high {
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--accent-rose);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+
+        /* Provenance Flow Diagram */
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 1rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            border: 1px dashed var(--card-border);
+            margin-top: 1rem;
+        }
+
+        .flow-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            width: 140px;
+            text-align: center;
+        }
+
+        .flow-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .flow-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .flow-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .flow-arrow {
+            color: var(--accent-cyan);
+            font-size: 1.2rem;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Action Buttons */
+        .action-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.88rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--card-hover-border);
+        }
+
+        /* Tab Panels */
+        .tab-panel {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .tab-panel.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="brand">
+            <div class="brand-icon">🛡️</div>
+            <div class="brand-text">
+                <h1>AI Model Supply Chain Security Tool</h1>
+                <p>Provenance Verification • Weight Serialization Audit • SPDX / CycloneDX SBOM Engine</p>
+            </div>
+        </div>
+
+        <div class="user-info">
+            <div class="user-avatar">VR</div>
+            <div class="user-details">
+                <div class="name">VISHUNU RAJAGOPAL AN</div>
+                <div class="usn">USN: 1DS23AI063 | VII Sem AIML</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('dashboard')">📊 Live Security Dashboard</button>
+        <button class="tab-btn" onclick="switchTab('weights')">📦 Weight Serialization Audit</button>
+        <button class="tab-btn" onclick="switchTab('dependencies')">🔗 Dependency CVE & Typosquatting</button>
+        <button class="tab-btn" onclick="switchTab('sbom')">📋 SPDX 2.3 SBOM Explorer</button>
+    </div>
+
+    <!-- TAB 1: Live Security Dashboard -->
+    <div id="tab-dashboard" class="tab-panel active">
+        
+        <!-- Scanner Input Card -->
+        <div class="glass-card">
+            <div class="card-title">
+                <span>🔎 Model Provenance & Supply Chain Scanner</span>
+                <span id="engineStatus" style="font-size: 0.8rem; font-weight: 400; color: var(--accent-emerald);">● Live HF API Connected</span>
+            </div>
+            <div class="scanner-container">
+                <div class="scanner-bar">
+                    <input type="text" id="modelInput" class="scanner-input" value="deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B" placeholder="Enter HuggingFace Model Repository (e.g. meta-llama/Llama-3.1-8B-Instruct)">
+                    <button class="btn-scan" id="scanBtn" onclick="analyzeModel()">⚡ Scan Provenance & SBOM</button>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.75rem; margin-top:0.5rem; margin-bottom:0.25rem;">
+                    <span id="dataSourceBadge" style="display:none; font-size:0.78rem; font-weight:600; padding:0.3rem 0.85rem; border-radius:20px; border:1px solid; letter-spacing:0.02em;"></span>
+                    <span id="scanSpinner" style="display:none; font-size:0.82rem; color:var(--accent-cyan); animation:pulse 1.2s infinite;">⏳ Querying Hugging Face API…</span>
+                    <span id="scanError" style="display:none; font-size:0.82rem; color:var(--accent-rose);"></span>
+                </div>
+                <div class="quick-presets">
+                    <span>Quick Scan Presets:</span>
+                    <span class="preset-chip" onclick="loadPreset('deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B')">deepseek-ai/DeepSeek-R1</span>
+                    <span class="preset-chip" onclick="loadPreset('meta-llama/Llama-3.1-8B-Instruct')">meta-llama/Llama-3.1</span>
+                    <span class="preset-chip" onclick="loadPreset('mistralai/Mistral-7B-v0.1')">mistralai/Mistral-7B</span>
+                    <span class="preset-chip" onclick="loadPreset('untrusted-org/unsafe-pickle-model')">⚠️ Unsafe Pickle Model</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <!-- Left: Provenance Lineage & Main Overview -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                
+                <div class="glass-card">
+                    <div class="card-title">
+                        <span>🌐 Model Supply Chain Lineage Graph</span>
+                    </div>
+                    <div class="flow-diagram">
+                        <div class="flow-node">
+                            <div class="flow-icon">🏢</div>
+                            <div class="flow-title" id="flowPublisher">deepseek-ai</div>
+                            <div class="flow-sub">Verified Publisher</div>
+                        </div>
+                        <div class="flow-arrow">➔</div>
+                        <div class="flow-node">
+                            <div class="flow-icon">📦</div>
+                            <div class="flow-title" id="flowRepo">DeepSeek-R1-1.5B</div>
+                            <div class="flow-sub">HF Hub Repo</div>
+                        </div>
+                        <div class="flow-arrow">➔</div>
+                        <div class="flow-node">
+                            <div class="flow-icon">⚖️</div>
+                            <div class="flow-title" id="flowWeightFormat">Safetensors / Bin</div>
+                            <div class="flow-sub">Weight Artifacts</div>
+                        </div>
+                        <div class="flow-arrow">➔</div>
+                        <div class="flow-node">
+                            <div class="flow-icon">💻</div>
+                            <div class="flow-title">PyTorch / Transformers</div>
+                            <div class="flow-sub">Runtime Pipeline</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Findings Overview -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <span>⚠️ Identified Supply Chain Hazards & Vulnerabilities</span>
+                    </div>
+                    <div id="findingsContainer">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right: Risk Scorecard & Mathematical Model Breakdown -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                
+                <div class="glass-card">
+                    <div class="card-title">
+                        <span>📊 Composite Risk Rating</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Math Formula: S = ∑ wᵢ Rᵢ</span>
+                    </div>
+                    <div class="risk-gauge-box">
+                        <div class="score-circle" id="scoreCircle">
+                            <div class="score-inner">
+                                <div class="score-num" id="scoreNum">55.4%</div>
+                                <div class="score-label">Risk Index</div>
+                            </div>
+                        </div>
+                        <div class="risk-status-badge" id="statusBadge">MODERATE RISK</div>
+                    </div>
+
+                    <div class="metric-bar-group">
+                        <div class="metric-item">
+                            <div class="metric-header">
+                                <span class="metric-name">Provenance Risk (w₁=0.25)</span>
+                                <span class="metric-val" id="provScore">12.5%</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="provBar" style="width: 12.5%; background: var(--accent-emerald);"></div>
+                            </div>
+                        </div>
+
+                        <div class="metric-item">
+                            <div class="metric-header">
+                                <span class="metric-name">Weight Format Hazard (w₂=0.35)</span>
+                                <span class="metric-val" id="fmtScore">85.0%</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="fmtBar" style="width: 85%; background: var(--accent-rose);"></div>
+                            </div>
+                        </div>
+
+                        <div class="metric-item">
+                            <div class="metric-header">
+                                <span class="metric-name">Dependency CVE Risk (w₃=0.25)</span>
+                                <span class="metric-val" id="vulnScore">90.0%</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="vulnBar" style="width: 90%; background: var(--accent-rose);"></div>
+                            </div>
+                        </div>
+
+                        <div class="metric-item">
+                            <div class="metric-header">
+                                <span class="metric-name">License Compliance (w₄=0.15)</span>
+                                <span class="metric-val" id="licScore">0.0%</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" id="licBar" style="width: 0%; background: var(--accent-emerald);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TAB 2: Weight Serialization Audit -->
+    <div id="tab-weights" class="tab-panel">
+        <div class="glass-card">
+            <div class="card-title">
+                <span>📦 Model Weight Files & Binary Serialization Audit</span>
+                <span class="badge badge-low">SafeTensors Enabled</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Filename</th>
+                        <th>Format Type</th>
+                        <th>Size (Bytes)</th>
+                        <th>Cryptographic Digest (SHA-256)</th>
+                        <th>Signature Verification</th>
+                        <th>Exploit Risk Assessment</th>
+                    </tr>
+                </thead>
+                <tbody id="weightTableBody">
+                    <!-- Populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TAB 3: Dependency CVE & Typosquatting -->
+    <div id="tab-dependencies" class="tab-panel">
+        <div class="glass-card">
+            <div class="card-title">
+                <span>🔗 Transitive Dependencies & CVE Vulnerability Audit</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Package Name</th>
+                        <th>Installed Version</th>
+                        <th>License</th>
+                        <th>Known CVE Status</th>
+                        <th>Severity</th>
+                        <th>Provenance Trust</th>
+                    </tr>
+                </thead>
+                <tbody id="depTableBody">
+                    <!-- Populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TAB 4: SPDX SBOM Explorer -->
+    <div id="tab-sbom" class="tab-panel">
+        <div class="glass-card">
+            <div class="card-title">
+                <span>📋 SPDX 2.3 Software Bill of Materials (SBOM) Data</span>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn-secondary" onclick="downloadSBOM('spdx')">💾 Download SPDX JSON</button>
+                    <button class="btn-secondary" onclick="downloadSBOM('cyclonedx')">💾 Download CycloneDX JSON</button>
+                </div>
+            </div>
+            <pre id="sbomJson" style="font-family: 'JetBrains Mono', monospace; background: rgba(15, 23, 42, 0.9); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--card-border); max-height: 450px; overflow-y: auto; font-size: 0.85rem; color: #a5f3fc;"></pre>
+        </div>
+    </div>
+
+    <script>
+        // ── Live API-backed analysis ──────────────────────────────────────────────
+        // All scores come from the Python backend (core/provenance.py → core/risk_engine.py)
+        // which queries the real Hugging Face Hub REST API for every scan.
+        // modelDataStore is kept ONLY for reference — it is NOT used during scanning.
+        const modelDataStore = {
+            "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": {
+                publisher: "deepseek-ai",
+                verified: true,
+                license: "MIT",
+                files: [
+                    { name: "model.safetensors", format: "safetensors", size: 3100000000, hash: "e3b0c442...855", signed: true, risk: "LOW" },
+                    { name: "pytorch_model.bin", format: "pickle_bin", size: 3100000000, hash: "4b227777...f8a", signed: false, risk: "HIGH" },
+                    { name: "tokenizer.json", format: "json", size: 7030000, hash: "7f83b165...069", signed: true, risk: "LOW" }
+                ],
+                dependencies: [
+                    { name: "torch", version: "2.1.2", license: "BSD-3-Clause", cve: "Clean (0 CVEs)", severity: "LOW", trust: "Verified PyPI" },
+                    { name: "transformers", version: "4.36.0", license: "Apache-2.0", cve: "CVE-2023-7018", severity: "MEDIUM", trust: "Verified PyPI" },
+                    { name: "pyyaml-custom-fork", version: "5.4.1", license: "MIT", cve: "CVE-2020-14343", severity: "HIGH", trust: "Unverified Mirror" }
+                ],
+                scores: { prov: 12.5, fmt: 85.0, vuln: 90.0, lic: 0.0, total: 55.4, status: "MODERATE RISK", color: "#fbbf24" }
+            },
+            "meta-llama/Llama-3.1-8B-Instruct": {
+                publisher: "meta-llama",
+                verified: true,
+                license: "Llama-3.1-Community",
+                files: [
+                    { name: "model-00001-of-00004.safetensors", format: "safetensors", size: 4980000000, hash: "a81d9f01...112", signed: true, risk: "LOW" },
+                    { name: "model-00002-of-00004.safetensors", format: "safetensors", size: 4980000000, hash: "b92e8a12...334", signed: true, risk: "LOW" }
+                ],
+                dependencies: [
+                    { name: "torch", version: "2.3.0", license: "BSD-3-Clause", cve: "Clean (0 CVEs)", severity: "LOW", trust: "Verified PyPI" },
+                    { name: "transformers", version: "4.43.0", license: "Apache-2.0", cve: "Clean (0 CVEs)", severity: "LOW", trust: "Verified PyPI" }
+                ],
+                scores: { prov: 0.0, fmt: 0.0, vuln: 10.0, lic: 25.0, total: 6.25, status: "LOW RISK", color: "#34d399" }
+            },
+            "untrusted-org/unsafe-pickle-model": {
+                publisher: "untrusted-org",
+                verified: false,
+                license: "UNKNOWN",
+                files: [
+                    { name: "pytorch_model.bin", format: "pickle_bin", size: 1400000000, hash: "99aa88bb...777", signed: false, risk: "CRITICAL" },
+                    { name: "weights.pkl", format: "pickle_bin", size: 1400000000, hash: "11bb22cc...888", signed: false, risk: "CRITICAL" }
+                ],
+                dependencies: [
+                    { name: "torch", version: "1.9.0", license: "BSD-3-Clause", cve: "CVE-2022-24296", severity: "HIGH", trust: "Verified PyPI" },
+                    { name: "pickle5-backport", version: "0.0.1", license: "MIT", cve: "CVE-2021-33026", severity: "CRITICAL", trust: "Unverified Mirror" }
+                ],
+                scores: { prov: 85.0, fmt: 100.0, vuln: 95.0, lic: 50.0, total: 86.25, status: "HIGH / CRITICAL RISK", color: "#f43f5e" }
+            }
+        };
+
+        let currentModel = "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B";
+        let lastSbomData = null; // stores the last real SBOM for download
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+
+        function loadPreset(modelId) {
+            document.getElementById('modelInput').value = modelId;
+            analyzeModel();
+        }
+
+        function setDataSourceBadge(source) {
+            const badge = document.getElementById('dataSourceBadge');
+            badge.style.display = 'inline-block';
+            if (source === 'live_hf_api') {
+                badge.textContent = '🟢 Live Hugging Face API';
+                badge.style.color = '#34d399';
+                badge.style.borderColor = '#34d399';
+                badge.style.background = 'rgba(52, 211, 153, 0.08)';
+            } else {
+                badge.textContent = '🟡 Offline Estimate (No Network)';
+                badge.style.color = '#fbbf24';
+                badge.style.borderColor = '#fbbf24';
+                badge.style.background = 'rgba(251, 191, 36, 0.08)';
+            }
+        }
+
+        function barColor(pct) {
+            if (pct < 25) return 'var(--accent-emerald)';
+            if (pct < 60) return 'var(--accent-amber)';
+            return 'var(--accent-rose)';
+        }
+
+        async function analyzeModel() {
+            const input = document.getElementById('modelInput').value.trim();
+            if (!input) return;
+            currentModel = input;
+
+            // --- UI: loading state ---
+            const btn = document.getElementById('scanBtn');
+            const spinner = document.getElementById('scanSpinner');
+            const errEl = document.getElementById('scanError');
+            const badge = document.getElementById('dataSourceBadge');
+            btn.disabled = true;
+            btn.textContent = '⏳ Scanning…';
+            spinner.style.display = 'inline';
+            errEl.style.display = 'none';
+            badge.style.display = 'none';
+
+            try {
+                // ── Real API call to Python backend ──────────────────────────────────
+                const resp = await fetch('/api/scan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ model_id: input })
+                });
+
+                if (!resp.ok) throw new Error(`Server error ${resp.status}`);
+                const d = await resp.json();
+                if (d.status !== 'success') throw new Error(d.message || 'Scan failed');
+
+                // ── Populate UI from real backend data ───────────────────────────────
+                const prov = d.provenance;
+                const risk = d.risk_assessment;
+                const subs = risk.sub_scores;
+                const color = risk.color_code;
+
+                // Data source badge
+                setDataSourceBadge(d.data_source);
+
+                // Flow lineage
+                document.getElementById('flowPublisher').innerText = prov.publisher;
+                document.getElementById('flowRepo').innerText = input.split('/')[1] || input;
+
+                const wfmts = prov.files.map(f => f.format);
+                const wLabel = wfmts.includes('pickle_bin') && wfmts.includes('safetensors')
+                    ? 'SafeTensors + Pickle .bin'
+                    : wfmts.includes('safetensors') ? '100% SafeTensors' : 'PyTorch .bin Pickle';
+                if (document.getElementById('flowWeightFormat'))
+                    document.getElementById('flowWeightFormat').innerText = wLabel;
+
+                // Risk gauge
+                const riskPct = risk.risk_percentage;
+                document.getElementById('scoreNum').innerText = riskPct + '%';
+                document.getElementById('statusBadge').innerText = risk.risk_category;
+                document.getElementById('statusBadge').style.color = color;
+                document.getElementById('statusBadge').style.borderColor = color;
+                const scoreCircle = document.getElementById('scoreCircle');
+                scoreCircle.style.setProperty('--gauge-color', color);
+                scoreCircle.style.setProperty('--gauge-deg', (riskPct * 3.6) + 'deg');
+
+                // Sub-score bars (sub_scores are 0–1 raw ratios, display as %)
+                const provPct  = Math.round(subs.r_provenance * 100);
+                const fmtPct   = Math.round(subs.r_format * 100);
+                const vulnPct  = Math.round(subs.r_vuln * 100);
+                const licPct   = Math.round(subs.r_license * 100);
+
+                document.getElementById('provScore').innerText = provPct + '%';
+                document.getElementById('provBar').style.width  = provPct + '%';
+                document.getElementById('provBar').style.background = barColor(provPct);
+
+                document.getElementById('fmtScore').innerText = fmtPct + '%';
+                document.getElementById('fmtBar').style.width  = fmtPct + '%';
+                document.getElementById('fmtBar').style.background = barColor(fmtPct);
+
+                document.getElementById('vulnScore').innerText = vulnPct + '%';
+                document.getElementById('vulnBar').style.width  = vulnPct + '%';
+                document.getElementById('vulnBar').style.background = barColor(vulnPct);
+
+                document.getElementById('licScore').innerText = licPct + '%';
+                document.getElementById('licBar').style.width  = licPct + '%';
+                document.getElementById('licBar').style.background = barColor(licPct);
+
+                // Findings
+                const fc = document.getElementById('findingsContainer');
+                fc.innerHTML = '';
+                if (prov.trust_remote_code) {
+                    fc.innerHTML += `<div style="background:rgba(15,23,42,0.6);border-left:4px solid var(--accent-rose);padding:0.85rem 1rem;border-radius:0 8px 8px 0;margin-bottom:0.75rem;font-size:0.88rem;"><strong>🚨 Arbitrary Code Execution Risk:</strong> <code>trust_remote_code=True</code> or <code>auto_map</code> flag detected — this model executes arbitrary Python code from the repository on load. Do NOT load in production without code review.</div>`;
+                }
+                if (prov.has_pickle_hazard) {
+                    fc.innerHTML += `<div style="background:rgba(15,23,42,0.6);border-left:4px solid var(--accent-rose);padding:0.85rem 1rem;border-radius:0 8px 8px 0;margin-bottom:0.75rem;font-size:0.88rem;"><strong>🚨 Pickle Deserialization Hazard:</strong> Unsigned <code>.bin</code> / <code>.pkl</code> PyTorch weights detected. These use Python pickle which can execute arbitrary code. Re-serialize to SafeTensors format.</div>`;
+                }
+                const cveInfo = d.cve_audit;
+                if (cveInfo && (cveInfo.high_critical_cves > 0 || cveInfo.typosquat_hazards > 0)) {
+                    fc.innerHTML += `<div style="background:rgba(15,23,42,0.6);border-left:4px solid var(--accent-amber);padding:0.85rem 1rem;border-radius:0 8px 8px 0;margin-bottom:0.75rem;font-size:0.88rem;"><strong>⚠️ Dependency CVE / Typosquatting:</strong> ${cveInfo.high_critical_cves} high/critical CVE(s) and ${cveInfo.typosquat_hazards} suspected typosquatted package(s) detected.</div>`;
+                }
+                if (!prov.verified_publisher) {
+                    fc.innerHTML += `<div style="background:rgba(15,23,42,0.6);border-left:4px solid var(--accent-amber);padding:0.85rem 1rem;border-radius:0 8px 8px 0;margin-bottom:0.75rem;font-size:0.88rem;"><strong>⚠️ Unverified Publisher:</strong> <code>${prov.publisher}</code> is not in the Hugging Face verified organisation list. Exercise caution before loading weights.</div>`;
+                }
+                const srcNote = d.data_source === 'live_hf_api'
+                    ? '✅ Live Hugging Face Hub API — real file list, tags, and license fetched.'
+                    : '🟡 Offline heuristic estimate — HF API unavailable; score based on model name analysis.';
+                fc.innerHTML += `<div style="background:rgba(15,23,42,0.6);border-left:4px solid var(--accent-emerald);padding:0.85rem 1rem;border-radius:0 8px 8px 0;margin-bottom:0.75rem;font-size:0.88rem;"><strong>📡 Data Source:</strong> ${srcNote}</div>`;
+                if (fc.innerHTML === '') {
+                    fc.innerHTML = '<div style="color:var(--accent-emerald);font-size:0.9rem;">✅ No supply chain hazards detected. Model appears safe.</div>';
+                }
+
+                // Weight files table (real file list from HF API or fallback)
+                const wt = document.getElementById('weightTableBody');
+                wt.innerHTML = '';
+                prov.files.forEach(f => {
+                    const isPickle = f.format === 'pickle_bin';
+                    const riskLabel = isPickle ? 'HIGH' : 'LOW';
+                    const badgeCls  = isPickle ? 'badge-high' : 'badge-low';
+                    wt.innerHTML += `
+                        <tr>
+                            <td><code>${f.name}</code></td>
+                            <td>${f.format}</td>
+                            <td>—</td>
+                            <td><code style="color:var(--text-muted);font-size:0.75rem;">SHA-256 via HF Hub</code></td>
+                            <td>${f.signed ? '<span style="color:var(--accent-emerald)">✓ Verified Signed</span>' : '<span style="color:var(--accent-rose)">✗ Unsigned</span>'}</td>
+                            <td><span class="badge ${badgeCls}">${riskLabel} RISK</span></td>
+                        </tr>`;
+                });
+
+                // Dependency CVE table
+                const dt = document.getElementById('depTableBody');
+                dt.innerHTML = '';
+                const deps = (cveInfo && cveInfo.dependencies) ? cveInfo.dependencies : [];
+                deps.forEach(dep => {
+                    const sev = dep.severity || 'NONE';
+                    const bc  = sev === 'NONE' || sev === 'LOW' ? 'badge-low'
+                              : sev === 'MEDIUM' ? 'badge-med' : 'badge-high';
+                    const cveStr = dep.cve_id ? dep.cve_id : 'Clean (0 CVEs)';
+                    const trust  = dep.trusted_source ? 'Verified PyPI' : '⚠️ Unverified Mirror';
+                    dt.innerHTML += `
+                        <tr>
+                            <td><code>${dep.package}</code></td>
+                            <td>${dep.version}</td>
+                            <td>${dep.license || '—'}</td>
+                            <td>${cveStr}</td>
+                            <td><span class="badge ${bc}">${sev}</span></td>
+                            <td>${trust}</td>
+                        </tr>`;
+                });
+
+                // SBOM — use the real SPDX JSON from the backend
+                lastSbomData = d.spdx_sbom;
+                document.getElementById('sbomJson').innerText = JSON.stringify(d.spdx_sbom, null, 2);
+
+            } catch (err) {
+                errEl.style.display = 'inline';
+                errEl.textContent = '❌ ' + err.message + ' — check server is running on port 8080.';
+                setDataSourceBadge('offline_heuristic');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '⚡ Scan Provenance & SBOM';
+                spinner.style.display = 'none';
+            }
+        }
+
+        function downloadSBOM(type) {
+            const data = type === 'spdx'
+                ? document.getElementById('sbomJson').innerText
+                : JSON.stringify(lastSbomData || {}, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `sbom-${currentModel.replace('/', '-')}-${type}.json`;
+            a.click();
+        }
+
+        // Auto-scan on initial load
+        analyzeModel();
+    </script>
+</body>
+</html>

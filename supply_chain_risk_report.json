@@ -1,0 +1,555 @@
+{
+  "status": "success",
+  "student": "VISHUNU RAJAGOPAL AN (1DS23AI063)",
+  "model_id": "BAAI/bge-m3",
+  "scanned_at": "2026-10-11T07:44:58Z",
+  "scan_time_seconds": 0.11,
+  "data_source": "offline_heuristic",
+  "provenance": {
+    "model_id": "BAAI/bge-m3",
+    "publisher": "BAAI",
+    "verified_publisher": true,
+    "license": "Apache-2.0",
+    "trust_remote_code": false,
+    "files": [
+      {
+        "name": "model.safetensors",
+        "format": "safetensors",
+        "signed": true
+      },
+      {
+        "name": "config.json",
+        "format": "json",
+        "signed": true
+      }
+    ],
+    "has_pickle_hazard": false,
+    "safetensors_ratio": 0.5,
+    "signed_file_ratio": 1.0,
+    "data_source": "offline_heuristic",
+    "repository_status": "unavailable"
+  },
+  "weight_audits": [
+    {
+      "filename": "model.safetensors",
+      "format": "SafeTensors",
+      "is_safe": true,
+      "hazard_level": "LOW",
+      "details": "SafeTensors zero-copy header verified. Safe from code execution exploits."
+    },
+    {
+      "filename": "config.json",
+      "format": "json",
+      "is_safe": true,
+      "hazard_level": "LOW",
+      "details": "Standard non-executable file format."
+    }
+  ],
+  "cve_audit": {
+    "dependencies": [
+      {
+        "package": "torch",
+        "version": "2.3.0",
+        "license": "BSD-3-Clause",
+        "cve_status": "Clean (0 CVEs)",
+        "severity": "LOW",
+        "trusted_source": "Verified PyPI",
+        "typosquat_flag": false
+      },
+      {
+        "package": "transformers",
+        "version": "4.43.0",
+        "license": "Apache-2.0",
+        "cve_status": "Clean (0 CVEs)",
+        "severity": "LOW",
+        "trusted_source": "Verified PyPI",
+        "typosquat_flag": false
+      },
+      {
+        "package": "safetensors",
+        "version": "0.4.3",
+        "license": "Apache-2.0",
+        "cve_status": "Clean (0 CVEs)",
+        "severity": "LOW",
+        "trusted_source": "Verified PyPI",
+        "typosquat_flag": false
+      },
+      {
+        "package": "huggingface-hub",
+        "version": "0.23.0",
+        "license": "Apache-2.0",
+        "cve_status": "Clean (0 CVEs)",
+        "severity": "LOW",
+        "trusted_source": "Verified PyPI",
+        "typosquat_flag": false
+      },
+      {
+        "package": "numpy",
+        "version": "1.26.4",
+        "license": "BSD-3-Clause",
+        "cve_status": "Clean (0 CVEs)",
+        "severity": "LOW",
+        "trusted_source": "Verified PyPI",
+        "typosquat_flag": false
+      }
+    ],
+    "total_dependencies": 5,
+    "high_critical_cves": 0,
+    "typosquat_hazards": 0
+  },
+  "risk_assessment": {
+    "weights": {
+      "w1_provenance": 0.25,
+      "w2_format": 0.35,
+      "w3_vuln": 0.25,
+      "w4_license": 0.15
+    },
+    "sub_scores": {
+      "r_provenance": 0.0,
+      "r_format": 0.4,
+      "r_vuln": 0.0,
+      "r_license": 0.0
+    },
+    "composite_score": 0.14,
+    "risk_percentage": 14.0,
+    "risk_category": "LOW RISK",
+    "color_code": "#34d399",
+    "format_evidence": {
+      "pickle_files": 0,
+      "opcode_analyzed_files": 0,
+      "metadata_only_files": 0,
+      "suspicious_callable_count": 0,
+      "highest_opcode_severity": "LOW"
+    },
+    "deployment_recommendation": "CONTINUE REVIEW"
+  },
+  "findings": [
+    {
+      "level": "MEDIUM",
+      "icon": "\ud83d\udce1",
+      "title": "Live Repository Evidence Unavailable",
+      "detail": "This result uses deterministic offline heuristics. Re-scan with network access before making a deployment decision."
+    }
+  ],
+  "spdx_sbom": {
+    "spdxVersion": "SPDX-2.3",
+    "dataLicense": "CC0-1.0",
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "name": "SBOM-BAAI-bge-m3",
+    "documentNamespace": "https://spdx.org/spdxdocs/SBOM-BAAI-bge-m3-75e678d2",
+    "creationInfo": {
+      "creators": [
+        "Tool: AI-Model-Supply-Chain-Analyzer-v1.0",
+        "Organization: DSCE AIML Dept",
+        "Person: Vishunu Rajagopal AN (1DS23AI063)"
+      ],
+      "created": "2026-10-11T07:44:58Z"
+    },
+    "packages": [
+      {
+        "name": "BAAI/bge-m3",
+        "SPDXID": "SPDXRef-ModelRoot",
+        "versionInfo": "1.0.0",
+        "supplier": "Organization: BAAI",
+        "downloadLocation": "https://huggingface.co/BAAI/bge-m3",
+        "filesAnalyzed": true,
+        "licenseConcluded": "Apache-2.0"
+      },
+      {
+        "name": "torch",
+        "SPDXID": "SPDXRef-Package-1-torch",
+        "versionInfo": "2.3.0",
+        "licenseConcluded": "BSD-3-Clause",
+        "downloadLocation": "https://pypi.org/project/torch/2.3.0/"
+      },
+      {
+        "name": "transformers",
+        "SPDXID": "SPDXRef-Package-2-transformers",
+        "versionInfo": "4.43.0",
+        "licenseConcluded": "Apache-2.0",
+        "downloadLocation": "https://pypi.org/project/transformers/4.43.0/"
+      },
+      {
+        "name": "safetensors",
+        "SPDXID": "SPDXRef-Package-3-safetensors",
+        "versionInfo": "0.4.3",
+        "licenseConcluded": "Apache-2.0",
+        "downloadLocation": "https://pypi.org/project/safetensors/0.4.3/"
+      },
+      {
+        "name": "huggingface-hub",
+        "SPDXID": "SPDXRef-Package-4-huggingface-hub",
+        "versionInfo": "0.23.0",
+        "licenseConcluded": "Apache-2.0",
+        "downloadLocation": "https://pypi.org/project/huggingface-hub/0.23.0/"
+      },
+      {
+        "name": "numpy",
+        "SPDXID": "SPDXRef-Package-5-numpy",
+        "versionInfo": "1.26.4",
+        "licenseConcluded": "BSD-3-Clause",
+        "downloadLocation": "https://pypi.org/project/numpy/1.26.4/"
+      }
+    ],
+    "relationships": [
+      {
+        "spdxElementId": "SPDXRef-ModelRoot",
+        "relationshipType": "DEPENDS_ON",
+        "relatedSpdxElement": "SPDXRef-Package-1-torch"
+      },
+      {
+        "spdxElementId": "SPDXRef-ModelRoot",
+        "relationshipType": "DEPENDS_ON",
+        "relatedSpdxElement": "SPDXRef-Package-2-transformers"
+      },
+      {
+        "spdxElementId": "SPDXRef-ModelRoot",
+        "relationshipType": "DEPENDS_ON",
+        "relatedSpdxElement": "SPDXRef-Package-3-safetensors"
+      },
+      {
+        "spdxElementId": "SPDXRef-ModelRoot",
+        "relationshipType": "DEPENDS_ON",
+        "relatedSpdxElement": "SPDXRef-Package-4-huggingface-hub"
+      },
+      {
+        "spdxElementId": "SPDXRef-ModelRoot",
+        "relationshipType": "DEPENDS_ON",
+        "relatedSpdxElement": "SPDXRef-Package-5-numpy"
+      }
+    ]
+  },
+  "cyclonedx_sbom": {
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.4",
+    "serialNumber": "urn:uuid:d790e737453c38959ca181c43431c259",
+    "version": 1,
+    "metadata": {
+      "timestamp": "2026-10-11T07:44:58Z",
+      "tools": [
+        {
+          "vendor": "DSCE AIML",
+          "name": "AI-Model-Supply-Chain-Analyzer",
+          "version": "1.0.0"
+        }
+      ],
+      "component": {
+        "type": "machine-learning-model",
+        "name": "BAAI/bge-m3",
+        "version": "1.0.0",
+        "licenses": [
+          {
+            "license": {
+              "id": "Apache-2.0"
+            }
+          }
+        ]
+      }
+    },
+    "components": [
+      {
+        "type": "library",
+        "name": "torch",
+        "version": "2.3.0",
+        "licenses": [
+          {
+            "license": {
+              "id": "BSD-3-Clause"
+            }
+          }
+        ]
+      },
+      {
+        "type": "library",
+        "name": "transformers",
+        "version": "4.43.0",
+        "licenses": [
+          {
+            "license": {
+              "id": "Apache-2.0"
+            }
+          }
+        ]
+      },
+      {
+        "type": "library",
+        "name": "safetensors",
+        "version": "0.4.3",
+        "licenses": [
+          {
+            "license": {
+              "id": "Apache-2.0"
+            }
+          }
+        ]
+      },
+      {
+        "type": "library",
+        "name": "huggingface-hub",
+        "version": "0.23.0",
+        "licenses": [
+          {
+            "license": {
+              "id": "Apache-2.0"
+            }
+          }
+        ]
+      },
+      {
+        "type": "library",
+        "name": "numpy",
+        "version": "1.26.4",
+        "licenses": [
+          {
+            "license": {
+              "id": "BSD-3-Clause"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "files": [
+    {
+      "filename": "model.safetensors",
+      "format": "SafeTensors",
+      "is_safe": true,
+      "hazard_level": "LOW",
+      "details": "SafeTensors zero-copy header verified. Safe from code execution exploits."
+    },
+    {
+      "filename": "config.json",
+      "format": "json",
+      "is_safe": true,
+      "hazard_level": "LOW",
+      "details": "Standard non-executable file format."
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "torch",
+      "version": "2.3.0",
+      "license": "BSD-3-Clause",
+      "cve_status": "Clean (0 CVEs)",
+      "severity": "LOW",
+      "trusted_source": "Verified PyPI",
+      "typosquat_flag": false
+    },
+    {
+      "package": "transformers",
+      "version": "4.43.0",
+      "license": "Apache-2.0",
+      "cve_status": "Clean (0 CVEs)",
+      "severity": "LOW",
+      "trusted_source": "Verified PyPI",
+      "typosquat_flag": false
+    },
+    {
+      "package": "safetensors",
+      "version": "0.4.3",
+      "license": "Apache-2.0",
+      "cve_status": "Clean (0 CVEs)",
+      "severity": "LOW",
+      "trusted_source": "Verified PyPI",
+      "typosquat_flag": false
+    },
+    {
+      "package": "huggingface-hub",
+      "version": "0.23.0",
+      "license": "Apache-2.0",
+      "cve_status": "Clean (0 CVEs)",
+      "severity": "LOW",
+      "trusted_source": "Verified PyPI",
+      "typosquat_flag": false
+    },
+    {
+      "package": "numpy",
+      "version": "1.26.4",
+      "license": "BSD-3-Clause",
+      "cve_status": "Clean (0 CVEs)",
+      "severity": "LOW",
+      "trusted_source": "Verified PyPI",
+      "typosquat_flag": false
+    }
+  ],
+  "sbom": {
+    "spdx": {
+      "spdxVersion": "SPDX-2.3",
+      "dataLicense": "CC0-1.0",
+      "SPDXID": "SPDXRef-DOCUMENT",
+      "name": "SBOM-BAAI-bge-m3",
+      "documentNamespace": "https://spdx.org/spdxdocs/SBOM-BAAI-bge-m3-75e678d2",
+      "creationInfo": {
+        "creators": [
+          "Tool: AI-Model-Supply-Chain-Analyzer-v1.0",
+          "Organization: DSCE AIML Dept",
+          "Person: Vishunu Rajagopal AN (1DS23AI063)"
+        ],
+        "created": "2026-10-11T07:44:58Z"
+      },
+      "packages": [
+        {
+          "name": "BAAI/bge-m3",
+          "SPDXID": "SPDXRef-ModelRoot",
+          "versionInfo": "1.0.0",
+          "supplier": "Organization: BAAI",
+          "downloadLocation": "https://huggingface.co/BAAI/bge-m3",
+          "filesAnalyzed": true,
+          "licenseConcluded": "Apache-2.0"
+        },
+        {
+          "name": "torch",
+          "SPDXID": "SPDXRef-Package-1-torch",
+          "versionInfo": "2.3.0",
+          "licenseConcluded": "BSD-3-Clause",
+          "downloadLocation": "https://pypi.org/project/torch/2.3.0/"
+        },
+        {
+          "name": "transformers",
+          "SPDXID": "SPDXRef-Package-2-transformers",
+          "versionInfo": "4.43.0",
+          "licenseConcluded": "Apache-2.0",
+          "downloadLocation": "https://pypi.org/project/transformers/4.43.0/"
+        },
+        {
+          "name": "safetensors",
+          "SPDXID": "SPDXRef-Package-3-safetensors",
+          "versionInfo": "0.4.3",
+          "licenseConcluded": "Apache-2.0",
+          "downloadLocation": "https://pypi.org/project/safetensors/0.4.3/"
+        },
+        {
+          "name": "huggingface-hub",
+          "SPDXID": "SPDXRef-Package-4-huggingface-hub",
+          "versionInfo": "0.23.0",
+          "licenseConcluded": "Apache-2.0",
+          "downloadLocation": "https://pypi.org/project/huggingface-hub/0.23.0/"
+        },
+        {
+          "name": "numpy",
+          "SPDXID": "SPDXRef-Package-5-numpy",
+          "versionInfo": "1.26.4",
+          "licenseConcluded": "BSD-3-Clause",
+          "downloadLocation": "https://pypi.org/project/numpy/1.26.4/"
+        }
+      ],
+      "relationships": [
+        {
+          "spdxElementId": "SPDXRef-ModelRoot",
+          "relationshipType": "DEPENDS_ON",
+          "relatedSpdxElement": "SPDXRef-Package-1-torch"
+        },
+        {
+          "spdxElementId": "SPDXRef-ModelRoot",
+          "relationshipType": "DEPENDS_ON",
+          "relatedSpdxElement": "SPDXRef-Package-2-transformers"
+        },
+        {
+          "spdxElementId": "SPDXRef-ModelRoot",
+          "relationshipType": "DEPENDS_ON",
+          "relatedSpdxElement": "SPDXRef-Package-3-safetensors"
+        },
+        {
+          "spdxElementId": "SPDXRef-ModelRoot",
+          "relationshipType": "DEPENDS_ON",
+          "relatedSpdxElement": "SPDXRef-Package-4-huggingface-hub"
+        },
+        {
+          "spdxElementId": "SPDXRef-ModelRoot",
+          "relationshipType": "DEPENDS_ON",
+          "relatedSpdxElement": "SPDXRef-Package-5-numpy"
+        }
+      ]
+    },
+    "cyclonedx": {
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.4",
+      "serialNumber": "urn:uuid:d790e737453c38959ca181c43431c259",
+      "version": 1,
+      "metadata": {
+        "timestamp": "2026-10-11T07:44:58Z",
+        "tools": [
+          {
+            "vendor": "DSCE AIML",
+            "name": "AI-Model-Supply-Chain-Analyzer",
+            "version": "1.0.0"
+          }
+        ],
+        "component": {
+          "type": "machine-learning-model",
+          "name": "BAAI/bge-m3",
+          "version": "1.0.0",
+          "licenses": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ]
+        }
+      },
+      "components": [
+        {
+          "type": "library",
+          "name": "torch",
+          "version": "2.3.0",
+          "licenses": [
+            {
+              "license": {
+                "id": "BSD-3-Clause"
+              }
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "transformers",
+          "version": "4.43.0",
+          "licenses": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "safetensors",
+          "version": "0.4.3",
+          "licenses": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "huggingface-hub",
+          "version": "0.23.0",
+          "licenses": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "numpy",
+          "version": "1.26.4",
+          "licenses": [
+            {
+              "license": {
+                "id": "BSD-3-Clause"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

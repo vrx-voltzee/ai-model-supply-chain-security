@@ -1,137 +1,68 @@
-# 🛡️ AI Model Supply Chain Security Tool
+# AI Model Supply Chain Security
 
-**Course**: Data Security and Privacy (`22AI73`) — VII Semester  
-**Student**: **VISHUNU RAJAGOPAL AN**  
-**USN**: `1DS23AI063`  
-**Department**: Artificial Intelligence & Machine Learning (AIML)  
-**Institution**: Dayananda Sagar College of Engineering (DSCE), Bengaluru  
+A Python CLI and local web dashboard that audits Hugging Face model repository metadata for provenance, weight-format, dependency, and license risks, then produces SBOM reports. It helps reviewers spot supply-chain concerns before choosing whether to use an open model; it is a static-analysis aid, not a deployment approval or a replacement for production security scanners.
 
----
+## Features
 
-## 📌 Executive Summary
+- Reads model metadata and file listings from the Hugging Face Hub API; clearly labels deterministic heuristic results when live metadata is unavailable.
+- Reviews publisher metadata, license and custom-code indicators, and model weight formats.
+- Flags Pickle-style weight files. Opcode analysis is non-executing and runs only when raw bytes are supplied; repository scans use metadata and do not download model weights.
+- Audits an inferred, teaching-oriented dependency set for modeled CVE and typosquatting risks. This is not a full dependency scanner.
+- Calculates a weighted risk assessment and deployment recommendation.
+- Generates SPDX 2.3 and CycloneDX 1.4 SBOM JSON.
+- Provides a local HTTP API and browser dashboard, with scan history.
 
-With the rapid adoption of open foundational AI models and Large Language Models (LLMs) hosted on public hubs such as Hugging Face and PyPI, AI supply chain security has become a paramount cybersecurity concern. AI models combine framework software dependencies, unverified publisher metadata, and binary weight serialization formats (such as PyTorch `.bin` pickle files) which are vulnerable to arbitrary remote code execution (RCE), dependency confusion, typosquatting, and model poisoning.
+## Requirements and setup
 
-This mini project delivers a complete, modular, end-to-end **AI Model Supply Chain Security Tool** engineered in Python with an interactive Web UI Application and REST API backend.
+Use Python 3 and install the dependencies listed in `requirements.txt`:
 
----
-
-## 🏗️ Architecture & Module Breakdown
-
-```
-/Users/jayashreem/vishunu/dsu/s7/dsp/aat/
-├── main.py                          # Main entry point (CLI, Server, Test runner)
-├── requirements.txt                 # Project dependencies
-├── README.md                        # Documentation & User Guide
-├── core/                            # Core Analysis Engine Package
-│   ├── __init__.py
-│   ├── provenance.py                # Model metadata & HF Hub publisher verification
-│   ├── pickle_scanner.py            # PyTorch Pickle opcode & SafeTensors auditor
-│   ├── cve_auditor.py               # Dependency graph CVE & typosquatting detector
-│   ├── sbom_generator.py            # SPDX 2.3 & CycloneDX 1.4 SBOM compiler
-│   └── risk_engine.py               # Mathematical multi-attribute risk scoring engine
-├── server/                          # Web Server & REST API Package
-│   ├── __init__.py
-│   └── api_server.py                # Python HTTP Server with REST endpoints (/api/scan)
-├── static/                          # Web UI Application Frontend
-│   ├── index.html                   # HTML Dashboard layout
-│   ├── css/
-│   │   └── style.css                # Glassmorphic CSS design system
-│   └── js/
-│       └── app.js                   # Frontend JS interacting with REST API
-└── tests/                           # Automated Test Suite
-    ├── test_pickle_scanner.py       # Pickle hazard unit tests
-    ├── test_sbom.py                 # SBOM generator unit tests
-    └── test_risk_engine.py          # Risk engine unit tests
+```bash
+git clone https://github.com/vrx-voltzee/ai-model-supply-chain-security.git
+cd ai-model-supply-chain-security
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
----
+## Usage
 
-## 🧮 Mathematical Model for Risk Evaluation
+Run the unit tests:
 
-The system computes a composite supply-chain risk score ($S$) using a multi-attribute weighted linear combination:
-
-$$S = w_1 \cdot R_{\text{provenance}} + w_2 \cdot R_{\text{format}} + w_3 \cdot R_{\text{vulnerability}} + w_4 \cdot R_{\text{license}}$$
-
-### Weights & Parameters
-* $w_1 = 0.25$ (Publisher Provenance Risk Weight)
-* $w_2 = 0.35$ (Model Weight Serialization Format Risk Weight)
-* $w_3 = 0.25$ (Dependency CVE & Typosquatting Risk Weight)
-* $w_4 = 0.15$ (License Compliance Risk Weight)
-
----
-
-## 🚀 How to Run the Project
-
-### 1. Run Unit Test Suite
-Verify that all core modules pass security assertions:
 ```bash
 python3 main.py --test
 ```
 
-### 2. Run CLI Model Provenance & SBOM Audit
-Scan any open AI model from the terminal:
+Scan a Hugging Face model ID (the command writes `supply_chain_risk_report.json`):
+
 ```bash
 python3 main.py --scan "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
 ```
 
-### 3. Launch Web Application & REST API Server
-Start the HTTP API server and launch the interactive Web Dashboard:
+Start the dashboard and API:
+
 ```bash
 python3 main.py --serve --port 8080
 ```
-Then access: **`http://localhost:8080/index.html`** in your browser.
 
-The dashboard accepts any Hugging Face model ID in the `owner/model-name` form.
-When the Hub is reachable it reads the repository's live sibling metadata,
-including LFS SHA-256 object IDs and file sizes. If the Hub is unavailable, the
-tool uses a deterministic heuristic profile and clearly labels the result as
-`offline_heuristic`; do not treat that fallback as deployment approval.
+Open [http://localhost:8080/index.html](http://localhost:8080/index.html). The API accepts scans at `POST /api/scan`; `GET /api/history` and `GET /api/status` expose scan history and server status.
 
-The scan flow is:
+## Project structure
 
-`Hugging Face metadata → provenance/hash audit → SafeTensors/Pickle audit → dependency CVE/typosquat audit → risk score → SPDX/CycloneDX SBOM → report`
+```text
+main.py                       CLI, test runner, and server entry point
+model_supply_chain_security.py Compatibility entry point
+core/
+  provenance.py               Hugging Face metadata and provenance checks
+  pickle_scanner.py           Static weight-format and Pickle opcode checks
+  cve_auditor.py               Dependency risk checks
+  risk_engine.py               Risk scoring and recommendations
+  sbom_generator.py            SPDX and CycloneDX output
+server/api_server.py           HTTP API and static-file server
+static/                        Dashboard HTML, CSS, and JavaScript
+tests/                         Unit and scan-pipeline tests
+requirements.txt               Python dependencies
+```
 
-Use the **Full Risk Report** button to download the complete JSON result, or
-download either SBOM from the SBOM Explorer tab. The same scan pipeline powers
-the web API and CLI, so a teacher can demonstrate either interface.
+## License
 
----
-
-## 📋 Features Overview
-
-1. **Interactive Glassmorphic Dashboard**: Modern visual UI displaying live risk gauge meters, lineage graphs, and security findings.
-2. **PyTorch Pickle Exploit Auditor**: Flags dangerous `.bin`/`.pkl` binary weights that allow arbitrary code execution during deserialization.
-3. **SafeTensors Enforcement**: Recommends zero-copy safe weight storage.
-4. **SPDX 2.3 & CycloneDX 1.4 Exporter**: One-click download for machine-readable JSON Software Bill of Materials (SBOM).
-
-### Research-gap enhancement: static Pickle opcode evidence
-
-The scanner now addresses a limitation of filename-only Pickle detection by
-supporting non-executing opcode analysis through Python's `pickletools` module.
-When raw Pickle bytes are supplied to `PickleSecurityScanner.analyze_pickle_opcodes`,
-the report records opcode names, `GLOBAL`/`STACK_GLOBAL` references, suspicious
-callables, severity, evidence, warnings, and `executed: false`. The policy is
-centralized in `PickleSecurityScanner.CALLABLE_POLICY`; examples include
-`posix.system`, `os.system`, and `subprocess.Popen`.
-
-Model-repository scans currently receive metadata and file listings from the
-Hugging Face API, not full model-weight downloads. Therefore repository Pickle
-files are explicitly reported as `analysis_status: metadata_only` unless raw
-bytes are provided, and metadata-only evidence is never presented as proof of
-safety. The risk report includes `format_evidence` and a deployment
-recommendation: `CONTINUE REVIEW`, `REMEDIATE OR ISOLATE`, or `BLOCK OR
-ISOLATE`.
-
-This enhancement improves static evidence quality for Pickle-style model
-artifacts. It does not replace secure runtime loaders such as PickleBall.
-
-### Demo inputs
-
-- `mistralai/Mistral-7B-v0.1` — safe-format demonstration when live metadata is available.
-- `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B` — mixed-format demonstration.
-- `unknown-publisher/unsafe-legacy-bert` — deterministic offline hazard demonstration.
-
-The project is a static-analysis demonstrator: it never loads or executes model
-weights. Dependency CVE data is intentionally a small teaching database rather
-than a replacement for production scanners such as OSV, pip-audit, or Grype.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
